@@ -30,4 +30,9 @@ export interface StreamingProcessResult {
  */
 export interface ProcessRunnerLike {
     run(command: string, args?: string[], options?: RunOptions): Promise<ProcessResult>;
+    runStreaming(
+        command: string,
+        args: string[],
+        options?: StreamingRunOptions,
+    ): Promise<StreamingProcessResult>;
 }
