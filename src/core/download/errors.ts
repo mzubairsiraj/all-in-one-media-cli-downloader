@@ -44,11 +44,10 @@ export class DownloadError extends MediaDlError {
 }
 
 export class CancelledError extends MediaDlError {
-    constructor() {
-        super(
-            'Download cancelled. Any partial (.part) file was kept so re-running can resume.',
-            130,
-        );
+    constructor(
+        message = 'Download cancelled. Any partial (.part) file was kept so re-running can resume.',
+    ) {
+        super(message, 130);
     }
 }
 
