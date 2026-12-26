@@ -62,6 +62,7 @@ describe('YtDlpService.getMetaData (fake runner)', () => {
         const service = new YtDlpService(runner, 'yt-dlp');
         await service.getMetaData('https://example.com/v');
         assert.deepEqual(runner.calls[0]?.args, [
+            '--ignore-config',
             '-J',
             '--no-playlist',
             '--',
