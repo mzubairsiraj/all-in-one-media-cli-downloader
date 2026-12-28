@@ -9,7 +9,7 @@
     },
     "scripts": {
         "dev": "tsx src/index.ts",
-        "build": "tsc",
+        "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc",
         "start": "node dist/index.js",
         "typecheck": "tsc --noEmit",
         "lint": "eslint .",
@@ -18,7 +18,9 @@
         "typecheck:tests": "tsc -p tsconfig.test.json --noEmit",
         "test": "node --import tsx --test \"tests/unit/**/*.test.ts\" \"tests/integration/**/*.test.ts\"",
         "test:smoke": "node --test \"tests/smoke/**/*.test.mjs\"",
-        "ci:local": "node scripts/ci.mjs"
+        "ci:local": "node scripts/ci.mjs",
+        "prepack": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json",
+        "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
     },
     "keywords": [
         "media downloader",
@@ -26,7 +28,7 @@
         "FFmpeg",
         "CLI"
     ],
-    "author": "",
+    "author": "Muhammad Zubair",
     "license": "ISC",
     "devEngines": {
         "packageManager": {
@@ -54,5 +56,16 @@
     },
     "engines": {
         "node": ">=22"
+    },
+    "files": [
+        "dist"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/mzubairsiraj/all-in-one-media-cli-downloader.git"
+    },
+    "homepage": "https://github.com/mzubairsiraj/all-in-one-media-cli-downloader#readme",
+    "bugs": {
+        "url": "https://github.com/mzubairsiraj/all-in-one-media-cli-downloader/issues"
     }
 }
