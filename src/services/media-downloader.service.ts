@@ -42,11 +42,11 @@ export class MediaDownloader {
         return status;
     }
 
-    async analyze(url: string): Promise<MediaInfo> {
+    async analyze(url: string, signal?: AbortSignal): Promise<MediaInfo> {
         const validated = validateUrl(url);
         // Dependency gate before any network call, analysis included.
         await this.ensureDependencies();
-        return this.analyzer.analyze(validated);
+        return this.analyzer.analyze(validated, signal);
     }
 
     async download(

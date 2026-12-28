@@ -36,14 +36,18 @@ export class YtDlpService {
         return (await this.getVersion()) !== null;
     }
 
-    async getMetaData(url: string): Promise<YtDlpMedia> {
-        const result = await this.processRunner.run(this.binaryPath, [
-            '--ignore-config',
-            '-J',
-            '--no-playlist',
-            '--',
-            url,
-        ]);
+    async getMetaData(url: string, signal?: AbortSignal): Promise<YtDlpMedia> {
+        if (signal?.aborted) {
+            throw new CancelledError('Cancelled.');
+        }
+        const result = await this.processRunner.run(
+            this.binaryPath,
+            ['--ignore-config', '-J', '--no-playlist', '--', url],
+            signal ? { signal } : {},
+        );
+        if (signal?.aborted) {
+            throw new CancelledError('Cancelled.');
+        }
         if (!result.success) {
             throw mapYtDlpError(result.stderr);
         }
