@@ -1,12 +1,12 @@
-import { YtDlpService } from '../infrustructure/yt-dlp/yt-dlp.service.js';
+import type { YtDlpService } from '../infrastructure/yt-dlp/yt-dlp.service.js';
 import { MediaMapper } from '../mappers/media.mapper.js';
-import { MediaInfo } from '../types/media.types.js';
+import type { MediaInfo } from '../types/media.types.js';
 
 export class MediaAnalyzer {
     constructor(private readonly ytDlpService: YtDlpService) {}
 
     async analyze(url: string): Promise<MediaInfo> {
-        const mediaInfoResult = await this.ytDlpService.getMetaData(url);
-        return MediaMapper.toMediaInfo(mediaInfoResult);
+        const media = await this.ytDlpService.getMetaData(url);
+        return MediaMapper.toMediaInfo(media);
     }
 }
